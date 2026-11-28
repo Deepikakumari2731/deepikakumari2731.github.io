@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepika Kumari Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* single-theme dark: deep blue-slate world, QA status colors carry meaning */
+  --bg:#0F1623; --panel:#151E2F; --panel2:#1A2438; --line:#28344B;
+  --ink:#E9EEF6; --mut:#93A1B7; --faint:#5F6F89;
+  --pass:#43D17C; --warn:#E8B44D; --fail:#E5655E; --link:#8BC0F2;
+  --disp:'Schibsted Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  /* layout: quiet left-aligned column, one lively test-run panel in the hero */
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg)}
+body{font-family:var(--disp);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+
+/* ---------- header ---------- */
+header{padding:26px 0 0}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sig{font-weight:600}
+.sig span{color:var(--faint);font-weight:400;margin-left:10px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
+nav a{color:var(--mut)}
+nav a:hover{color:var(--ink);text-decoration:none}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0 64px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hero p.lede{color:var(--mut);margin:20px 0 28px;max-width:52ch}
+.hero p.lede b{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink)}
+.btn.primary{background:var(--ink);color:#101826;border-color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--mut)}
+.btn.primary:hover{background:#fff}
+.where{margin-top:22px;color:var(--faint);font-size:14px}
+.where a{color:var(--mut)}
+
+/* the one memorable element: a live regression run */
+.run{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(4,9,18,.5)}
+.run-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.run-head .name{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+.run-head .live{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--pass)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pass)}
+@keyframes pulse{50%{opacity:.35}}
+.live .dot{animation:pulse 2s ease-in-out infinite}
+.run ul{list-style:none;padding:8px 0}
+.run li{display:flex;align-items:baseline;gap:12px;padding:8px 16px;font-size:14px}
+.run li+li{border-top:1px solid rgba(40,52,75,.5)}
+.tc{font-family:var(--mono);font-size:12px;color:var(--faint);min-width:64px}
+.run .what{color:var(--ink);flex:1;min-width:0}
+.chip{font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.chip.pass{color:var(--pass);background:rgba(67,209,124,.12)}
+.chip.auto{color:var(--link);background:rgba(139,192,242,.12)}
+.chip.fixed{color:var(--warn);background:rgba(232,180,77,.13)}
+.run-foot{padding:11px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mut)}
+.run-foot b{color:var(--pass);font-weight:600}
+@media (prefers-reduced-motion: no-preference){
+  .run li{opacity:0;transform:translateY(4px);animation:tick .35s ease forwards}
+  .run li:nth-child(1){animation-delay:.15s}.run li:nth-child(2){animation-delay:.3s}
+  .run li:nth-child(3){animation-delay:.45s}.run li:nth-child(4){animation-delay:.6s}
+  .run li:nth-child(5){animation-delay:.75s}.run li:nth-child(6){animation-delay:.9s}
+  @keyframes tick{to{opacity:1;transform:none}}
+}
+
+/* ---------- impact stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 84px}
+.stat{background:var(--panel);padding:22px 20px}
+.stat .n{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--mut);font-size:13.5px;margin-top:4px;line-height:1.4}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr;margin-bottom:60px}}
+
+/* ---------- coverage: product areas owned ---------- */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px}
+.area{border-top:1px solid var(--line);padding-top:14px}
+.area h3{font-size:15.5px;font-weight:600;margin-bottom:5px}
+.area p{color:var(--mut);font-size:14px;line-height:1.55}
+.area .chip{margin-left:8px;vertical-align:2px}
+@media (max-width:860px){.areas{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.areas{grid-template-columns:1fr}}
+
+/* ---------- findings: defect-report cards ---------- */
+.findings{display:grid;gap:16px}
+.finding{display:grid;grid-template-columns:4px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.finding .stripe{background:var(--fail)}
+.finding.sev-high .stripe{background:var(--warn)}
+.finding .inner{padding:18px 22px 20px}
+.f-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.f-id{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.sev{font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:99px;color:var(--fail);background:rgba(229,101,94,.13)}
+.finding.sev-high .sev{color:var(--warn);background:rgba(232,180,77,.13)}
+.f-status{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--pass)}
+.finding h3{font-size:16.5px;font-weight:600;margin-bottom:12px;text-wrap:balance}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:14.5px}
+.f-grid .cell b{display:block;color:var(--faint);font-weight:600;font-size:12.5px;margin-bottom:2px}
+.f-grid .cell{color:var(--mut)}
+@media (max-width:700px){.f-grid{grid-template-columns:1fr}}
+.findings-note{color:var(--faint);font-size:13.5px;margin-top:18px}
+
+/* ---------- sections ---------- */
+section{padding:30px 0 56px;border-top:1px solid var(--line)}
+h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.sec-note{color:var(--faint);font-size:14.5px;margin-bottom:30px;max-width:60ch}
+
+/* skills as definition rows, mirroring the resume's categories */
+.skills{display:grid;gap:0}
+.skill{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(40,52,75,.55)}
+.skill:last-child{border-bottom:0}
+.skill dt{font-weight:600;font-size:15px}
+.skill dd{color:var(--mut);font-size:15px}
+
+/* experience */
+.job{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0}
+.job+.job{border-top:1px solid rgba(40,52,75,.55)}
+.job .when{font-family:var(--mono);font-size:12.5px;color:var(--faint);padding-top:5px}
+.job h3{font-size:18px;font-weight:600}
+.job .org{color:var(--mut);font-size:14.5px;margin:2px 0 12px;font-style:italic}
+.job ul{list-style:none;display:grid;gap:9px}
+.job li{color:var(--mut);font-size:15px;padding-left:18px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--pass);opacity:.75}
+.job li b{color:var(--ink);font-weight:600}
+
+/* projects as report rows */
+.proj{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:20px 0;flex-wrap:wrap}
+.proj+.proj{border-top:1px solid rgba(40,52,75,.55)}
+.proj .body{flex:1;min-width:260px}
+.proj h3{font-size:16.5px;font-weight:600;margin-bottom:6px}
+.proj p{color:var(--mut);font-size:15px;max-width:72ch}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap}
+
+/* education / certs */
+.edu{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:6px 0 0}
+.edu .when{font-family:var(--mono);font-size:12.5px;color:var(--faint);padding-top:3px}
+.edu h3{font-size:16.5px;font-weight:600}
+.edu p{color:var(--mut);font-size:15px}
+.certs{margin-top:26px;color:var(--mut);font-size:15px;max-width:75ch}
+.certs b{color:var(--ink);font-weight:600}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 64px}
+footer h2{font-size:clamp(26px,3.4vw,36px)}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 30px}
+.small{color:var(--faint);font-size:13.5px}
+.small .mono{font-family:var(--mono);font-size:12px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:52px 0 60px}
+  .skill,.job,.edu{grid-template-columns:1fr;gap:6px}
+  .job .when,.edu .when{padding-top:0}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topline">
+    <div class="sig">Deepika Kumari<span>Quality Assurance Engineer</span></div>
+    <nav>
+      <a href="#coverage">Coverage</a>
+      <a href="#findings">Findings</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <h1>I find the bugs before your customers do.</h1>
+    <p class="lede">QA engineer specializing in functional, regression and exploratory testing across <b>web, Android and iOS</b>, API and back-end testing with <b>Postman and SQL</b>, and QA for <b>AI products</b> — assistants, voice calls and LLM outputs. I also build Claude-powered agents that automate parts of my own daily testing.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/deepika2731">LinkedIn</a>
+    </div>
+    <p class="where">Ambala Cantt, Haryana. Reach me at pvtdeepika123@gmail.com or +91-8295938247.</p>
+  </div>
+
+  <div class="run" aria-label="A sample of what a daily regression run covers">
+    <div class="run-head">
+      <span class="name">suite: daily-full-regression</span>
+      <span class="live"><span class="dot"></span>running daily</span>
+    </div>
+    <ul>
+      <li><span class="tc">REG-014</span><span class="what">Onboarding, login/OTP, KYC</span><span class="chip pass">pass</span></li>
+      <li><span class="tc">REG-022</span><span class="what">Quote and premium calculation</span><span class="chip pass">pass</span></li>
+      <li><span class="tc">REG-031</span><span class="what">End-to-end policy purchase</span><span class="chip pass">pass</span></li>
+      <li><span class="tc">API-009</span><span class="what">Postman schema and status checks</span><span class="chip pass">pass</span></li>
+      <li><span class="tc">AI-017</span><span class="what">Voice-call summary validation</span><span class="chip auto">automated</span></li>
+      <li><span class="tc">BUG-108</span><span class="what">OCR field mismatch on upload</span><span class="chip fixed">caught, fixed</span></li>
+    </ul>
+    <div class="run-foot">500+ test cases maintained, <b>0</b> of these escaped to production</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats" aria-label="QA impact at a glance">
+    <div class="stat"><div class="n">500+</div><div class="l">test cases authored and maintained</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">platforms tested every release: web, Android, iOS</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Claude QA agents running daily voice-call validation</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">product areas owned, from KYC to AI voice calls</div></div>
+  </div>
+</div>
+
+<section id="coverage" class="wrap">
+  <h2>What I own, from KYC to AI voice calls</h2>
+  <p class="sec-note">Nine product areas tested end to end on every release — functional, regression, smoke and exploratory — across web, Android and iOS.</p>
+  <div class="areas">
+    <div class="area">
+      <h3>Onboarding, login/OTP and KYC</h3>
+      <p>Happy paths, failure and retry flows, OTP edge cases, and KYC document verification across devices.</p>
+    </div>
+    <div class="area">
+      <h3>Product discovery and quotes</h3>
+      <p>Premium calculation checked with boundary-value analysis across covers, riders and member combinations.</p>
+    </div>
+    <div class="area">
+      <h3>End-to-end policy purchase</h3>
+      <p>Full buying journeys through payment, run on staging and production before every release.</p>
+    </div>
+    <div class="area">
+      <h3>Document upload and OCR</h3>
+      <p>Extraction accuracy, field-by-field matching against the source document, completeness and authenticity checks.</p>
+    </div>
+    <div class="area">
+      <h3>Back-end and SQL database testing</h3>
+      <p>Joins and queries reconciling what the UI shows against transaction tables, catching data-integrity bugs the screen hides.</p>
+    </div>
+    <div class="area">
+      <h3>API testing</h3>
+      <p>Postman suites validating status codes, payloads, schemas and error handling behind every flow.</p>
+    </div>
+    <div class="area">
+      <h3>Notifications, deep links and admin panels</h3>
+      <p>Cross-device and cross-build verification of pushes, links and back-office screens, plus app stability and UI consistency.</p>
+    </div>
+    <div class="area">
+      <h3>AI assistant testing</h3>
+      <p>Scenario-based prompt testing of chatbot answers for accuracy, relevance and consistency; hallucinations and response gaps logged with reproduction prompts.</p>
+    </div>
+    <div class="area">
+      <h3>AI voice calls and agents<span class="chip auto">automated</span></h3>
+      <p>Call-summary verification against call records, edge-case hunting in voice flows — now run daily by two Claude agents I built on MCP.</p>
+    </div>
+  </div>
+</section>
+
+<section id="findings" class="wrap">
+  <h2>Findings that mattered</h2>
+  <p class="sec-note">A QA engineer is measured by what gets caught before release. Two defects from my recent work, written the way I report them.</p>
+
+  <div class="findings">
+    <article class="finding">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="f-top"><span class="f-id">AI-CALL-01</span><span class="sev">critical</span><span class="f-status">reported, fixed</span></div>
+        <h3>AI voice calls were failing on their core job — sending customers the wrong quotation and wrong plan information</h3>
+        <div class="f-grid">
+          <div class="cell"><b>How I caught it</b>Daily validation of call records and summaries, cross-checking every quoted figure and plan detail spoken on the call against the actual plan data in the system.</div>
+          <div class="cell"><b>Why it mattered</b>A customer hearing a wrong premium on a live call is a trust and compliance problem, not a UI bug. Reported with call evidence and reproduction cases so the team could trace and fix the failure.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="finding sev-high">
+      <div class="stripe"></div>
+      <div class="inner">
+        <div class="f-top"><span class="f-id">DB-SEED-01</span><span class="sev">high</span><span class="f-status">reported, data corrected</span></div>
+        <h3>Seeded master data in the SQL database carried mis-entered values and duplicate entries</h3>
+        <div class="f-grid">
+          <div class="cell"><b>How I caught it</b>SQL validation of the seeded tables — queries and joins reconciling records against the source data, and duplicate checks that surfaced repeated entries.</div>
+          <div class="cell"><b>Why it mattered</b>Bad master data doesn't stay in the database — it flows into every quote, plan and screen built on top of it. Catching it at the seed stage stopped wrong values from reaching customers.</div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="findings-note">Defect IDs are representative; details as reported.</p>
+</section>
+
+<section id="skills" class="wrap">
+  <h2>What I work with</h2>
+  <p class="sec-note">Manual-first QA backed by API testing, SQL validation and AI agent automation.</p>
+  <dl class="skills">
+    <div class="skill"><dt>Testing types</dt><dd>Manual, functional, regression, smoke, sanity, re-testing, black box, exploratory, UI, system validation, web, mobile (Android/iOS), cross-browser, UAT</dd></div>
+    <div class="skill"><dt>Product coverage</dt><dd>Onboarding, login/OTP and KYC, product discovery, quote and premium flows, end-to-end policy purchase, document upload with OCR extraction and field matching, lead and customer dashboards, notifications and deep links, admin panels, AI voice calls</dd></div>
+    <div class="skill"><dt>AI product QA</dt><dd>AI assistant and voice-call response validation for accuracy, relevance and consistency, call-summary verification, scenario-based prompt testing, edge-case and response-gap identification, AI output data-quality checks</dd></div>
+    <div class="skill"><dt>AI agents</dt><dd>Claude / Claude Code agents, MCP tool integrations (Sarvam voice-agent APIs), prompt engineering, agent-driven test automation, scheduled daily QA runs, automated test reporting</dd></div>
+    <div class="skill"><dt>Test design</dt><dd>Test case and scenario design and documentation, BVA, equivalence partitioning, requirement traceability, SDLC and STLC, Agile / Scrum</dd></div>
+    <div class="skill"><dt>Defect management</dt><dd>Bug and issue reporting, triage and tracking, defect life cycle, severity/priority classification, defect tracking tools, root-cause collaboration with developers</dd></div>
+    <div class="skill"><dt>Automation and API</dt><dd>Core Java, Postman (REST API testing, status codes, payload and schema validation), n8n workflow automation</dd></div>
+    <div class="skill"><dt>Databases and tools</dt><dd>SQL for joins, queries and back-end data validation, GitHub, Excel and Google Sheets for test tracking and reporting</dd></div>
+  </dl>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>Experience</h2>
+  <p class="sec-note">All at GroMo on Zyra, growing from AI response testing into owning full-platform QA.</p>
+
+  <div class="job">
+    <div class="when">Jun 2026 – present</div>
+    <div>
+      <h3>Associate Quality Assurance Engineer, GroMo</h3>
+      <p class="org">Zyra, AI-powered insurance platform (web and mobile)</p>
+      <ul>
+        <li>Own end-to-end functional QA for the full Zyra application across web and Android/iOS, planning and executing functional, regression, smoke and exploratory cycles on staging and production for every release.</li>
+        <li>Test the complete customer journey: onboarding, login/OTP and KYC verification, product discovery, quote and premium calculation, and end-to-end policy purchase.</li>
+        <li>Validate document upload and AI-based verification flows: OCR data extraction, field matching, and completeness and authenticity checks.</li>
+        <li>Reconcile front-end values against back-end data with SQL queries across lead capture, customer records and reporting dashboards.</li>
+        <li>Verify notifications, deep links and admin panels, and test app stability and UI consistency across devices, OS versions and builds.</li>
+        <li>Validate the in-app AI assistant against real-world insurance scenarios, logging hallucinations, response gaps and unsupported edge cases for the AI team.</li>
+        <li><b>Built two AI agents with Claude</b> that automate daily QA of Sarvam AI voice calls, fetching call records and summaries, validating each one and reporting mismatches and failed calls.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Apr – Jun 2026</div>
+    <div>
+      <h3>Quality Assurance Intern, GroMo</h3>
+      <p class="org">Zyra, Insurance Expert AI</p>
+      <ul>
+        <li>Authored and maintained 500+ manual test cases covering positive, negative and edge-case scenarios across web and mobile.</li>
+        <li>Performed module-level functional and regression testing, validating features against requirements before each release.</li>
+        <li>Reported and tracked defects with clear reproduction steps, evidence and expected vs. actual results, partnering with developers to confirm fixes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Jan – Apr 2026</div>
+    <div>
+      <h3>Data &amp; Operations Intern (AI Response Testing), GroMo</h3>
+      <ul>
+        <li>Tested AI chatbot responses against real-world insurance scenarios, validating outputs for accuracy, relevance and consistency.</li>
+        <li>Identified edge cases, response gaps and data-quality issues that improved model reliability and customer-facing answer quality.</li>
+        <li>Verified insurance policy documents and customer data for accuracy and compliance, and built n8n workflows that cut manual research time.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="when">Nov 2025 – Jan 2026</div>
+    <div>
+      <h3>AI &amp; Data Intern (Volunteer), Healers Harbor Initiative (IonCure)</h3>
+      <ul>
+        <li>Supported healthcare AI projects through data validation, dataset preparation and consistency checks across research workflows.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h2>Projects</h2>
+  <p class="sec-note">Automation built around the QA work, not instead of it.</p>
+
+  <div class="proj">
+    <div class="body">
+      <h3>AI voice-call QA agents (Claude + Sarvam)</h3>
+      <p>Two Claude agents connected to Sarvam voice-agent data via MCP. A collector agent pulls daily AI call logs and summaries; a validator agent checks summary accuracy and completeness, flags failed or incomplete calls and produces a daily QA report.</p>
+    </div>
+    <div class="tagrow"><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">Sarvam</span></div>
+  </div>
+
+  <div class="proj">
+    <div class="body">
+      <h3>Health insurance document verification QA</h3>
+      <p>Tested AI-based verification of uploaded insurance documents for accuracy, completeness and authenticity. Validated upload flows, OCR extraction and field matching across web and mobile.</p>
+    </div>
+    <div class="tagrow"><span class="tag">OCR</span><span class="tag">web + mobile</span></div>
+  </div>
+
+  <div class="proj">
+    <div class="body">
+      <h3>AI blog research automation workflow</h3>
+      <p>An n8n workflow that collects, filters and structures health-insurance content, automating dataset preparation for AI testing and research.</p>
+    </div>
+    <div class="tagrow"><span class="tag">n8n</span></div>
+  </div>
+
+  <div class="proj">
+    <div class="body">
+      <h3>Grilli website DevOps</h3>
+      <p>Automated AWS web-application deployment using Terraform and Puppet as infrastructure as code, with Nagios monitoring.</p>
+    </div>
+    <div class="tagrow"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Puppet</span></div>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <h2>Education and certifications</h2>
+  <div class="edu">
+    <div class="when">Aug 2022 – Jun 2026</div>
+    <div>
+      <h3>B.Tech, Computer Science and Engineering</h3>
+      <p>Lovely Professional University, Punjab</p>
+    </div>
+  </div>
+  <p class="certs"><b>Coursera</b> DevOps (CI/CD, IaC, Docker, Jenkins) and Fundamentals of Management. <b>Great Learning</b> SQL. <b>HackerRank</b> Java 4-star, SQL 3-star, C 2-star.</p>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Have something that needs testing?</h2>
+    <div class="foot-links">
+      <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">pvtdeepika123@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/deepika2731">linkedin.com/in/deepika2731</a>
+      <a class="btn" href="tel:+918295938247">+91-8295938247</a>
+    </div>
+    <p class="small">Deepika Kumari, Quality Assurance Engineer. Ambala Cantt, Haryana 133001. <span class="mono">last run: all green</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
