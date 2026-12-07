@@ -6,400 +6,569 @@
 <title>Deepika Kumari Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* single-theme dark: deep blue-slate world, QA status colors carry meaning */
-  --bg:#0F1623; --panel:#151E2F; --panel2:#1A2438; --line:#28344B;
-  --ink:#E9EEF6; --mut:#93A1B7; --faint:#5F6F89;
-  --pass:#43D17C; --warn:#E8B44D; --fail:#E5655E; --link:#8BC0F2;
-  --disp:'Schibsted Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  /* layout: quiet left-aligned column, one lively test-run panel in the hero */
-  color-scheme: dark;
+  /* drafting-sheet light theme: paper, ink, blueprint blue, QA status colors */
+  --paper:#F4F6F8; --sheet:#FDFEFF; --ink:#1B2430; --mut:#55657A; --faint:#8694A8;
+  --line:#D4DCE5; --rule:#B9C5D2; --blue:#2B5DB8; --blue-soft:#E3EBF8;
+  --pass:#1E8F56; --fail:#C94A42; --warn:#B5801D;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  /* layout: one centered sheet, chapters ruled like a technical document */
+  color-scheme: light;
 }
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--bg)}
-body{font-family:var(--disp);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-a{color:var(--link);text-decoration:none}
+html,body{background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.65}
+.sheet{max-width:880px;margin:28px auto 60px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 2px 24px rgba(27,36,48,.07);padding:0 56px 48px}
+@media (max-width:720px){.sheet{margin:0;padding:0 20px 40px;border-left:0;border-right:0}}
+a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
-/* ---------- header ---------- */
-header{padding:26px 0 0}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.sig{font-weight:600}
-.sig span{color:var(--faint);font-weight:400;margin-left:10px}
-nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px}
-nav a{color:var(--mut)}
-nav a:hover{color:var(--ink);text-decoration:none}
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.bar .who{font-weight:600;font-size:15px}
+.toggle{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--mut);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--blue)}
 
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0 64px}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-.hero p.lede{color:var(--mut);margin:20px 0 28px;max-width:52ch}
-.hero p.lede b{color:var(--ink);font-weight:600}
-.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--ink)}
-.btn.primary{background:var(--ink);color:#101826;border-color:var(--ink)}
-.btn:hover{text-decoration:none;border-color:var(--mut)}
-.btn.primary:hover{background:#fff}
-.where{margin-top:22px;color:var(--faint);font-size:14px}
-.where a{color:var(--mut)}
+/* construction lines mode */
+.cl section, .cl .hero, .cl .toc{outline:1px dashed var(--blue);outline-offset:6px;position:relative}
+.cl section::before, .cl .hero::before, .cl .toc::before{content:attr(data-dim);position:absolute;top:-16px;right:0;font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.4px}
+.cl body, body.cl{background-image:linear-gradient(var(--blue-soft) 1px, transparent 1px),linear-gradient(90deg, var(--blue-soft) 1px, transparent 1px);background-size:24px 24px}
 
-/* the one memorable element: a live regression run */
-.run{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(4,9,18,.5)}
-.run-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
-.run-head .name{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
-.run-head .live{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--pass)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--pass)}
-@keyframes pulse{50%{opacity:.35}}
-.live .dot{animation:pulse 2s ease-in-out infinite}
-.run ul{list-style:none;padding:8px 0}
-.run li{display:flex;align-items:baseline;gap:12px;padding:8px 16px;font-size:14px}
-.run li+li{border-top:1px solid rgba(40,52,75,.5)}
-.tc{font-family:var(--mono);font-size:12px;color:var(--faint);min-width:64px}
-.run .what{color:var(--ink);flex:1;min-width:0}
-.chip{font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.chip.pass{color:var(--pass);background:rgba(67,209,124,.12)}
-.chip.auto{color:var(--link);background:rgba(139,192,242,.12)}
-.chip.fixed{color:var(--warn);background:rgba(232,180,77,.13)}
-.run-foot{padding:11px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mut)}
-.run-foot b{color:var(--pass);font-weight:600}
+/* hero */
+.hero{padding:54px 0 36px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:26px}}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--blue);letter-spacing:.6px;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.06;font-weight:700;letter-spacing:-.015em;max-width:16ch;text-wrap:balance}
+.hero .sub{color:var(--mut);margin:18px 0 24px;max-width:58ch}
+.hero .sub b{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 16px;font-weight:600;font-size:14.5px;border:1.5px solid var(--ink);color:var(--ink);border-radius:3px}
+.btn.primary{background:var(--ink);color:var(--sheet)}
+.btn:hover{text-decoration:none;border-color:var(--blue);color:var(--blue)}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* toc */
+.toc{border:1px solid var(--line);background:var(--paper);padding:20px 26px;margin:8px 0 10px}
+.toc .t{font-family:var(--mono);font-size:12px;color:var(--faint);margin-bottom:10px;letter-spacing:.5px}
+.toc ol{list-style:none;counter-reset:n;columns:2;column-gap:40px}
+@media (max-width:620px){.toc ol{columns:1}}
+.toc li{counter-increment:n;padding:3px 0;font-size:14.5px}
+.toc li::before{content:counter(n,decimal-leading-zero) "  ";font-family:var(--mono);font-size:12px;color:var(--blue)}
+
+/* chapters */
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.ch{display:flex;baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ch .label{font-family:var(--mono);font-size:12.5px;color:var(--blue);letter-spacing:.5px}
+.ch .years{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+h2{font-size:25px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;text-wrap:balance}
+section > p{color:var(--mut);max-width:68ch;margin-bottom:12px}
+section > p b, li b{color:var(--ink);font-weight:600}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+@media (max-width:680px){.princ{grid-template-columns:1fr}}
+.princ h3{font-size:16px;font-weight:600;margin-bottom:5px}
+.princ p{color:var(--mut);font-size:14.5px}
+.princ .n{font-family:var(--mono);font-size:12px;color:var(--blue);display:block;margin-bottom:8px}
+
+/* cards */
+.cards{display:grid;gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);background:var(--sheet);padding:18px 22px;border-left:3px solid var(--blue)}
+.card.sev-crit{border-left-color:var(--fail)}
+.card.sev-high{border-left-color:var(--warn)}
+.card .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bugmini{width:34px;height:34px;flex:0 0 34px}
+.bugmini svg{width:100%;height:100%;overflow:visible}
+.flow{margin-top:18px;border:1px solid var(--line);background:var(--paper);padding:10px 8px 4px}
+.robotwrap{float:right;width:158px;margin:-14px 0 8px 22px}
+.robotwrap svg{width:100%;height:auto;overflow:visible}
+@media (max-width:620px){.robotwrap{float:none;margin:4px auto 10px;display:block}}
 @media (prefers-reduced-motion: no-preference){
-  .run li{opacity:0;transform:translateY(4px);animation:tick .35s ease forwards}
-  .run li:nth-child(1){animation-delay:.15s}.run li:nth-child(2){animation-delay:.3s}
-  .run li:nth-child(3){animation-delay:.45s}.run li:nth-child(4){animation-delay:.6s}
-  .run li:nth-child(5){animation-delay:.75s}.run li:nth-child(6){animation-delay:.9s}
-  @keyframes tick{to{opacity:1;transform:none}}
+  .robotbody{animation:bob 3.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  .roboteye{animation:eyeblink 4.5s steps(1) infinite}
+  @keyframes eyeblink{0%,92%,100%{transform:scaleY(1)}94%,98%{transform:scaleY(.1)}}
+  .robolight{animation:blink 1.6s steps(1) infinite}
 }
+.flow svg{width:100%;height:auto;display:block}
+.card h3{font-size:16.5px;font-weight:600;flex:1;min-width:200px}
+.badge{font-family:var(--mono);font-size:11px;padding:2px 9px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.badge.live{color:var(--pass)}
+.badge.crit{color:var(--fail)}
+.badge.high{color:var(--warn)}
+.badge.plain{color:var(--faint)}
+.card p{color:var(--mut);font-size:14.5px}
+.card,.stat{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(27,36,48,.09)}
+.stat:hover{transform:translateY(-2px)}
+.stat:hover .n{color:var(--blue)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.tag+.tag::before{content:"· ";color:var(--faint)}
 
-/* ---------- impact stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 84px}
-.stat{background:var(--panel);padding:22px 20px}
-.stat .n{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.stat .l{color:var(--mut);font-size:13.5px;margin-top:4px;line-height:1.4}
-@media (max-width:860px){.stats{grid-template-columns:1fr 1fr;margin-bottom:60px}}
+/* numbered steps */
+.steps{list-style:none;counter-reset:s;margin-top:12px;display:grid;gap:8px;max-width:62ch}
+.steps li{counter-increment:s;padding-left:38px;position:relative;color:var(--mut);font-size:14.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:12px;color:var(--blue);border-bottom:1px solid var(--rule);padding-bottom:1px}
+.steps li b{color:var(--ink)}
 
-/* ---------- coverage: product areas owned ---------- */
-.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px}
-.area{border-top:1px solid var(--line);padding-top:14px}
-.area h3{font-size:15.5px;font-weight:600;margin-bottom:5px}
-.area p{color:var(--mut);font-size:14px;line-height:1.55}
-.area .chip{margin-left:8px;vertical-align:2px}
-@media (max-width:860px){.areas{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.areas{grid-template-columns:1fr}}
+/* skills rows */
+.skillrows{margin-top:10px;display:grid;gap:0}
+.srow{display:grid;grid-template-columns:185px 1fr;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.srow:last-child{border-bottom:0}
+.srow dt{font-weight:600}
+.srow dd{color:var(--mut)}
+@media (max-width:620px){.srow{grid-template-columns:1fr;gap:3px}}
 
-/* ---------- findings: defect-report cards ---------- */
-.findings{display:grid;gap:16px}
-.finding{display:grid;grid-template-columns:4px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
-.finding .stripe{background:var(--fail)}
-.finding.sev-high .stripe{background:var(--warn)}
-.finding .inner{padding:18px 22px 20px}
-.f-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.f-id{font-family:var(--mono);font-size:12px;color:var(--faint)}
-.sev{font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:99px;color:var(--fail);background:rgba(229,101,94,.13)}
-.finding.sev-high .sev{color:var(--warn);background:rgba(232,180,77,.13)}
-.f-status{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--pass)}
-.finding h3{font-size:16.5px;font-weight:600;margin-bottom:12px;text-wrap:balance}
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:14.5px}
-.f-grid .cell b{display:block;color:var(--faint);font-weight:600;font-size:12.5px;margin-bottom:2px}
-.f-grid .cell{color:var(--mut)}
-@media (max-width:700px){.f-grid{grid-template-columns:1fr}}
-.findings-note{color:var(--faint);font-size:13.5px;margin-top:18px}
+/* stats appendix */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--sheet);padding:18px 18px 15px}
+.stat .n{font-size:30px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--mut);font-size:13px;margin-top:2px}
 
-/* ---------- sections ---------- */
-section{padding:30px 0 56px;border-top:1px solid var(--line)}
-h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
-.sec-note{color:var(--faint);font-size:14.5px;margin-bottom:30px;max-width:60ch}
+/* contact */
+.contact{border-top:1px solid var(--line);margin-top:40px;padding:40px 0 8px}
+.contact h2{font-size:clamp(24px,3.5vw,32px)}
+.contact .links{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}
+.status{font-family:var(--mono);font-size:12.5px;color:var(--pass)}
+footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 0;border-top:1px solid var(--line);margin-top:30px}
 
-/* skills as definition rows, mirroring the resume's categories */
-.skills{display:grid;gap:0}
-.skill{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(40,52,75,.55)}
-.skill:last-child{border-bottom:0}
-.skill dt{font-weight:600;font-size:15px}
-.skill dd{color:var(--mut);font-size:15px}
-
-/* experience */
-.job{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0}
-.job+.job{border-top:1px solid rgba(40,52,75,.55)}
-.job .when{font-family:var(--mono);font-size:12.5px;color:var(--faint);padding-top:5px}
-.job h3{font-size:18px;font-weight:600}
-.job .org{color:var(--mut);font-size:14.5px;margin:2px 0 12px;font-style:italic}
-.job ul{list-style:none;display:grid;gap:9px}
-.job li{color:var(--mut);font-size:15px;padding-left:18px;position:relative}
-.job li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--pass);opacity:.75}
-.job li b{color:var(--ink);font-weight:600}
-
-/* projects as report rows */
-.proj{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:20px 0;flex-wrap:wrap}
-.proj+.proj{border-top:1px solid rgba(40,52,75,.55)}
-.proj .body{flex:1;min-width:260px}
-.proj h3{font-size:16.5px;font-weight:600;margin-bottom:6px}
-.proj p{color:var(--mut);font-size:15px;max-width:72ch}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-family:var(--mono);font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap}
-
-/* education / certs */
-.edu{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:6px 0 0}
-.edu .when{font-family:var(--mono);font-size:12.5px;color:var(--faint);padding-top:3px}
-.edu h3{font-size:16.5px;font-weight:600}
-.edu p{color:var(--mut);font-size:15px}
-.certs{margin-top:26px;color:var(--mut);font-size:15px;max-width:75ch}
-.certs b{color:var(--ink);font-weight:600}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:56px 0 64px}
-footer h2{font-size:clamp(26px,3.4vw,36px)}
-.foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 30px}
-.small{color:var(--faint);font-size:13.5px}
-.small .mono{font-family:var(--mono);font-size:12px}
-
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;gap:40px;padding:52px 0 60px}
-  .skill,.job,.edu{grid-template-columns:1fr;gap:6px}
-  .job .when,.edu .when{padding-top:0}
+/* ---------- animation layer ---------- */
+.sheet{position:relative;overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+  /* one orchestrated hero reveal */
+  .hero > div:first-child > *{opacity:0;transform:translateY(8px);animation:rise .55s ease forwards}
+  .hero .kicker{animation-delay:.05s}
+  .hero h1{animation-delay:.15s}
+  .hero .sub{animation-delay:.3s}
+  .hero .actions{animation-delay:.45s}
+  .hero-art{opacity:0;animation:rise .7s .25s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  /* scroll reveals */
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease, transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* illustration life */
+  .scanline{animation:scan 3.2s ease-in-out infinite alternate}
+  @keyframes scan{from{transform:translateX(0)}to{transform:translateX(26px)}}
+  .cursorblink{animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .antenna{transform-origin:bottom center;animation:wiggle 1.6s ease-in-out infinite alternate}
+  @keyframes wiggle{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+  .crosshair{animation:pulse2 2s ease-in-out infinite}
+  @keyframes pulse2{50%{opacity:.35}}
+  /* crawling bugs */
+  .crawler{position:absolute;width:26px;height:26px;cursor:pointer;z-index:4}
+  .crawler.b1{top:6px;left:-30px;animation:walkTop 38s linear infinite}
+  .crawler.b2{bottom:10px;right:-30px;animation:walkBottom 47s 8s linear infinite}
+  @keyframes walkTop{0%{left:-30px;transform:rotate(90deg)}49%{left:calc(100% + 30px);transform:rotate(90deg)}50%{left:calc(100% + 30px);transform:rotate(-90deg)}99%{left:-30px;transform:rotate(-90deg)}100%{left:-30px;transform:rotate(90deg)}}
+  @keyframes walkBottom{0%{right:-30px;transform:rotate(-90deg)}49%{right:calc(100% + 30px);transform:rotate(-90deg)}50%{right:calc(100% + 30px);transform:rotate(90deg)}99%{right:-30px;transform:rotate(90deg)}100%{right:-30px;transform:rotate(-90deg)}}
 }
+  .crawler.b3{left:4px;top:-30px;animation:walkLeft 55s 16s linear infinite}
+  @keyframes walkLeft{0%{top:-30px;transform:rotate(180deg)}49%{top:calc(100% + 30px);transform:rotate(180deg)}50%{top:calc(100% + 30px);transform:rotate(0deg)}99%{top:-30px;transform:rotate(0deg)}100%{top:-30px;transform:rotate(180deg)}}
+  .bugmini .antenna{transform-origin:bottom center;animation:wiggle 1.4s ease-in-out infinite alternate}
+  .bugmini .legs{animation:twitch .55s steps(2) infinite}
+  @keyframes twitch{50%{transform:translateY(.6px) rotate(1.1deg)}}
+  .pinring{animation:pulse2 1.8s ease-in-out infinite}
+  .flow .dash{stroke-dasharray:6 6;animation:dashmove 1.2s linear infinite}
+  @keyframes dashmove{to{stroke-dashoffset:-24}}
+  .flow .blinker{animation:blink 1.4s steps(1) infinite}
+}
+@media (prefers-reduced-motion: reduce){.crawler{display:none}.flowdot{display:none}}
+.crawler svg{width:100%;height:100%}
+.stamp{position:absolute;font-family:var(--mono);font-size:11px;color:var(--pass);border:1.5px solid var(--pass);padding:2px 7px;border-radius:2px;background:var(--sheet);transform:rotate(-8deg);z-index:5;pointer-events:none;transition:opacity .9s ease .6s;letter-spacing:.5px}
 </style>
 </head>
 <body>
+<div class="sheet">
 
-<header class="wrap">
-  <div class="topline">
-    <div class="sig">Deepika Kumari<span>Quality Assurance Engineer</span></div>
-    <nav>
-      <a href="#coverage">Coverage</a>
-      <a href="#findings">Findings</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<div class="bar">
+  <span class="who">Deepika Kumari — Quality Assurance Engineer</span>
+  <label class="toggle"><input type="checkbox" id="cl"> construction lines</label>
+</div>
 
-<div class="wrap hero">
+<div class="hero" data-dim="HERO — 880 × auto">
   <div>
-    <h1>I find the bugs before your customers do.</h1>
-    <p class="lede">QA engineer specializing in functional, regression and exploratory testing across <b>web, Android and iOS</b>, API and back-end testing with <b>Postman and SQL</b>, and QA for <b>AI products</b> — assistants, voice calls and LLM outputs. I also build Claude-powered agents that automate parts of my own daily testing.</p>
+    <p class="kicker">TEST PLAN · DEEPIKA KUMARI · REV 2026.12</p>
+    <h1><span id="type">I find the bugs before your customers do.</span><span id="caret" class="cursorblink" aria-hidden="true">_</span></h1>
+    <p class="sub"><b>Zyra's releases don't ship until I sign off.</b> I test an AI-powered insurance platform end to end — manual, regression and API testing backed by <b>SQL data validation</b> and <b>AI/LLM output QA</b>. And when a check repeats daily, one of my <b>two Claude agents</b> does it for me.</p>
+    <p class="kicker" style="margin-bottom:22px">NOW TESTING: <span id="rot">web</span><span class="cursorblink">▌</span></p>
     <div class="actions">
       <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">Email me</a>
-      <a class="btn" href="https://linkedin.com/in/deepika2731">LinkedIn</a>
       <a class="btn" href="Deepika_Kumari_QA_Engineer.pdf">Resume (PDF)</a>
+      <a class="btn" href="https://linkedin.com/in/deepika2731">LinkedIn</a>
     </div>
-    <p class="where">Gurugram, Haryana. Reach me at pvtdeepika123@gmail.com or +91-8295938247.</p>
   </div>
-
-  <div class="run" aria-label="A sample of what a daily regression run covers">
-    <div class="run-head">
-      <span class="name">suite: daily-full-regression</span>
-      <span class="live"><span class="dot"></span>running daily</span>
-    </div>
-    <ul>
-      <li><span class="tc">REG-014</span><span class="what">Onboarding, login/OTP, KYC</span><span class="chip pass">pass</span></li>
-      <li><span class="tc">REG-022</span><span class="what">Quote and premium calculation</span><span class="chip pass">pass</span></li>
-      <li><span class="tc">REG-031</span><span class="what">End-to-end policy purchase</span><span class="chip pass">pass</span></li>
-      <li><span class="tc">API-009</span><span class="what">Postman schema and status checks</span><span class="chip pass">pass</span></li>
-      <li><span class="tc">AI-017</span><span class="what">Voice-call summary validation</span><span class="chip auto">automated</span></li>
-      <li><span class="tc">BUG-108</span><span class="what">OCR field mismatch on upload</span><span class="chip fixed">caught, fixed</span></li>
-    </ul>
-    <div class="run-foot">1,600+ test cases maintained, <b>0</b> of these escaped to production</div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2B5DB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- drafting grid hint -->
+      <g stroke="#E3EBF8" stroke-width="1">
+        <path d="M20 40 H420 M20 100 H420 M20 160 H420 M20 220 H420 M20 280 H420"/>
+        <path d="M80 20 V340 M160 20 V340 M240 20 V340 M320 20 V340 M400 20 V340"/>
+      </g>
+      <!-- desk -->
+      <path d="M40 272 H400" stroke-width="3"/>
+      <path d="M60 272 V330 M380 272 V330"/>
+      <!-- laptop -->
+      <g>
+        <rect x="150" y="196" width="128" height="76" rx="4" fill="#FDFEFF"/>
+        <path d="M138 272 h152 l-10 12 H148 Z" fill="#E3EBF8"/>
+        <!-- screen content: test run -->
+        <g stroke-width="1.6">
+          <path d="M162 212 h58" stroke="#8694A8"/>
+          <path d="M162 226 h44" stroke="#1E8F56"/>
+          <path d="M162 240 h52" stroke="#1E8F56"/>
+          <path d="M162 254 h36" stroke="#C94A42"/>
+        </g>
+        <circle cx="232" cy="226" r="3" fill="#1E8F56" stroke="none"/>
+        <circle cx="232" cy="240" r="3" fill="#1E8F56" stroke="none"/>
+        <circle cx="232" cy="254" r="3" fill="#C94A42" stroke="none"/>
+        <rect class="cursorblink" x="162" y="261" width="10" height="3" fill="#2B5DB8" stroke="none"/>
+        <g class="scanline" stroke="#2B5DB8" stroke-width="1" opacity=".5"><path d="M246 204 v62"/></g>
+      </g>
+      <!-- girl: ponytail, seated, typing -->
+      <g>
+        <circle cx="330" cy="148" r="22" fill="#FDFEFF"/>
+        <path d="M352 142 q14 4 10 22 q-6 16 -18 26" />
+        <path d="M312 136 q-6 -16 14 -20 q22 -4 26 14" />
+        <path d="M323 146 h.5 M337 146 h.5" stroke-width="3"/>
+        <path d="M326 157 q4 3 8 0" stroke-width="1.8"/>
+        <path d="M330 170 q2 16 -6 26 q-12 14 -34 16 l-14 2" />
+        <path d="M320 184 q-20 8 -36 22 l-10 10" />
+        <path d="M296 216 q-8 18 -4 56" />
+        <path d="M330 196 q18 2 24 20 q6 18 2 56" />
+        <path d="M286 272 v-6 M356 272 v-6" stroke-width="1.6"/>
+      </g>
+      <!-- magnifying glass over bug -->
+      <g>
+        <circle cx="98" cy="196" r="34" fill="#FDFEFF" fill-opacity=".85" stroke-width="3"/>
+        <path d="M122 222 l26 28" stroke-width="5"/>
+        <!-- the bug, caught -->
+        <g stroke-width="1.8">
+          <ellipse cx="96" cy="198" rx="11" ry="14" fill="#E3EBF8"/>
+          <path d="M96 186 v26"/>
+          <circle cx="96" cy="181" r="5" fill="#E3EBF8"/>
+          <g class="antenna"><path d="M93 177 q-3 -6 -8 -7 M99 177 q3 -6 8 -7"/></g>
+          <path d="M86 192 l-9 -4 M86 200 l-10 1 M87 208 l-8 6 M106 192 l9 -4 M106 200 l10 1 M105 208 l8 6"/>
+        </g>
+        <g class="crosshair" stroke="#C94A42" stroke-width="1.6">
+          <circle cx="96" cy="197" r="22"/>
+          <path d="M96 169 v10 M96 215 v10 M68 197 h10 M114 197 h10"/>
+        </g>
+      </g>
+      <!-- caption -->
+      <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#8694A8" stroke="none">
+        <text x="40" y="322">FIG. 1 — DEFECT, LOCATED</text>
+        <text x="296" y="322">QA ENGINEER AT WORK</text>
+      </g>
+    </svg>
   </div>
 </div>
 
-<div class="wrap">
-  <div class="stats" aria-label="QA impact at a glance">
-    <div class="stat"><div class="n">1,600+</div><div class="l">test cases authored across 9 feature suites</div></div>
-    <div class="stat"><div class="n">350+</div><div class="l">bugs reported and tracked to closure</div></div>
-    <div class="stat"><div class="n">2</div><div class="l">Claude QA agents running daily voice-call validation</div></div>
-    <div class="stat"><div class="n">9</div><div class="l">product areas owned, from KYC to AI voice calls</div></div>
-  </div>
+<div class="toc" data-dim="TOC — index">
+  <div class="t">CONTENTS</div>
+  <ol>
+    <li><a href="#principles">How I test</a></li>
+    <li><a href="#ch1">Learning the fundamentals</a></li>
+    <li><a href="#ch2">First testing work</a></li>
+    <li><a href="#ch3">Into QA at GroMo</a></li>
+    <li><a href="#ch4">Owning the platform</a></li>
+    <li><a href="#ch5">Findings that mattered</a></li>
+    <li><a href="#ch6">The agents</a></li>
+    <li><a href="#appendix">Appendix A — the numbers</a></li>
+  </ol>
 </div>
 
-<section id="coverage" class="wrap">
-  <h2>What I own, from KYC to AI voice calls</h2>
-  <p class="sec-note">Nine product areas tested end to end on every release — functional, regression, smoke and exploratory — across web, Android and iOS.</p>
-  <div class="areas">
-    <div class="area">
-      <h3>Onboarding, login/OTP and KYC</h3>
-      <p>Happy paths, failure and retry flows, OTP edge cases, and KYC document verification across devices.</p>
-    </div>
-    <div class="area">
-      <h3>Product discovery and quotes</h3>
-      <p>Premium calculation checked with boundary-value analysis across covers, riders and member combinations.</p>
-    </div>
-    <div class="area">
-      <h3>End-to-end policy purchase</h3>
-      <p>Full buying journeys through payment, run on staging and production before every release.</p>
-    </div>
-    <div class="area">
-      <h3>Document upload and OCR</h3>
-      <p>Extraction accuracy, field-by-field matching against the source document, completeness and authenticity checks.</p>
-    </div>
-    <div class="area">
-      <h3>Back-end and SQL database testing</h3>
-      <p>Joins and queries reconciling what the UI shows against transaction tables, catching data-integrity bugs the screen hides.</p>
-    </div>
-    <div class="area">
-      <h3>API testing</h3>
-      <p>Postman suites validating status codes, payloads, schemas and error handling behind every flow.</p>
-    </div>
-    <div class="area">
-      <h3>Notifications, deep links and admin panels</h3>
-      <p>Cross-device and cross-build verification of pushes, links and back-office screens, plus app stability and UI consistency.</p>
-    </div>
-    <div class="area">
-      <h3>AI assistant testing</h3>
-      <p>Scenario-based prompt testing of chatbot answers for accuracy, relevance and consistency; hallucinations and response gaps logged with reproduction prompts.</p>
-    </div>
-    <div class="area">
-      <h3>AI voice calls and agents<span class="chip auto">automated</span></h3>
-      <p>Call-summary verification against call records, edge-case hunting in voice flows — now run daily by two Claude agents I built on MCP.</p>
-    </div>
+<section id="principles" data-dim="SEC 01 — principles">
+  <div class="ch"><span class="label">PRINCIPLES</span></div>
+  <h2>How I test</h2>
+  <div class="princ">
+    <div><span class="n">01</span><h3>Break it in staging, not in production</h3><p>Every release takes a full beating in staging — functional, regression, smoke, exploratory — so the customer is never the first tester.</p></div>
+    <div><span class="n">02</span><h3>Trust the data, not the screen</h3><p>Screens lie; databases don't. I reconcile what the UI shows against the tables behind it — that's how a hallucination bug got traced to bad seed data.</p></div>
+    <div><span class="n">03</span><h3>Automate the repeatable</h3><p>If I run the same check twice, an agent runs it the third time. Mine validate every AI call, every day, while I hunt new bugs.</p></div>
   </div>
 </section>
 
-<section id="findings" class="wrap">
-  <h2>Findings that mattered</h2>
-  <p class="sec-note">A QA engineer is measured by what gets caught before release. Two defects from my recent work, written the way I report them.</p>
-
-  <div class="findings">
-    <article class="finding">
-      <div class="stripe"></div>
-      <div class="inner">
-        <div class="f-top"><span class="f-id">AI-CALL-01</span><span class="sev">critical</span><span class="f-status">reported, fixed</span></div>
-        <h3>AI voice calls were failing on their core job — sending customers the wrong quotation and wrong plan information</h3>
-        <div class="f-grid">
-          <div class="cell"><b>How I caught it</b>Daily validation of call records and summaries, cross-checking every quoted figure and plan detail spoken on the call against the actual plan data in the system.</div>
-          <div class="cell"><b>Why it mattered</b>A customer hearing a wrong premium on a live call is a trust and compliance problem, not a UI bug. Reported with call evidence and reproduction cases so the team could trace and fix the failure.</div>
-        </div>
-      </div>
-    </article>
-
-    <article class="finding sev-high">
-      <div class="stripe"></div>
-      <div class="inner">
-        <div class="f-top"><span class="f-id">DB-SEED-01</span><span class="sev">high</span><span class="f-status">reported, data corrected</span></div>
-        <h3>Seeded master data in the SQL database carried mis-entered values and duplicate entries</h3>
-        <div class="f-grid">
-          <div class="cell"><b>How I caught it</b>SQL validation of the seeded tables — queries and joins reconciling records against the source data, and duplicate checks that surfaced repeated entries.</div>
-          <div class="cell"><b>Why it mattered</b>Bad master data doesn't stay in the database — it flows into every quote, plan and screen built on top of it. Catching it at the seed stage stopped wrong values from reaching customers.</div>
-        </div>
-      </div>
-    </article>
-  </div>
-  <p class="findings-note">Defect IDs are representative; details as reported.</p>
+<section id="ch1" data-dim="CH 01 — education">
+  <div class="ch"><span class="label">CHAPTER 1</span><span class="years">2022 – 2026</span></div>
+  <h2>Learning the fundamentals</h2>
+  <p>B.Tech in Computer Science and Engineering at Lovely Professional University, Punjab. Alongside the degree: DevOps (CI/CD, IaC, Docker, Jenkins) on Coursera, SQL with Great Learning, and HackerRank badges — Java 4-star, SQL 3-star, C 2-star. Built and deployed the Grilli website on AWS with Terraform, Puppet and Nagios to learn infrastructure end to end.</p>
 </section>
 
-<section id="skills" class="wrap">
-  <h2>What I work with</h2>
-  <p class="sec-note">Manual-first QA backed by API testing, SQL validation and AI agent automation.</p>
-  <dl class="skills">
-    <div class="skill"><dt>Testing types</dt><dd>Manual, functional, regression, smoke, sanity, re-testing, black box, exploratory, UI, system validation, web, mobile (Android/iOS), cross-browser, UAT</dd></div>
-    <div class="skill"><dt>Product coverage</dt><dd>Onboarding, login/OTP and KYC, product discovery, quote and premium flows, end-to-end policy purchase, document upload with OCR extraction and field matching, lead and customer dashboards, notifications and deep links, admin panels, AI voice calls</dd></div>
-    <div class="skill"><dt>AI product QA</dt><dd>AI assistant and voice-call response validation for accuracy, relevance and consistency, call-summary verification, scenario-based prompt testing, edge-case and response-gap identification, AI output data-quality checks</dd></div>
-    <div class="skill"><dt>AI agents</dt><dd>Claude / Claude Code agents, MCP tool integrations (Sarvam voice-agent APIs), prompt engineering, agent-driven test automation, scheduled daily QA runs, automated test reporting</dd></div>
-    <div class="skill"><dt>Test design</dt><dd>Test case and scenario design and documentation, BVA, equivalence partitioning, requirement traceability, SDLC and STLC, Agile / Scrum</dd></div>
-    <div class="skill"><dt>Defect management</dt><dd>Bug and issue reporting, triage and tracking, defect life cycle, severity/priority classification, defect tracking tools (JIRA, Zoho), root-cause collaboration with developers</dd></div>
-    <div class="skill"><dt>Automation and API</dt><dd>Core Java, Postman (REST API testing, status codes, payload and schema validation), n8n workflow automation</dd></div>
-    <div class="skill"><dt>Databases and tools</dt><dd>SQL for joins, queries and back-end data validation, GitHub, Excel and Google Sheets for test tracking and reporting</dd></div>
+<section id="ch2" data-dim="CH 02 — first work">
+  <div class="ch"><span class="label">CHAPTER 2</span><span class="years">Nov 2025 – Jan 2026</span></div>
+  <h2>First testing work</h2>
+  <p>Volunteer AI &amp; Data Intern at Healers Harbor Initiative (IonCure) — data validation, dataset preparation and consistency checks for healthcare AI research. Small role, big lesson: bad data quietly breaks everything downstream.</p>
+</section>
+
+<section id="ch3" data-dim="CH 03 — gromo">
+  <div class="ch"><span class="label">CHAPTER 3</span><span class="years">Jan – Jun 2026</span></div>
+  <h2>Into QA at GroMo</h2>
+  <p>Joined GroMo on <b>Zyra</b>, the AI insurance platform — first testing AI chatbot responses against real insurance scenarios for accuracy, relevance and consistency, then moving to module-level QA: authoring manual test cases across positive, negative and edge scenarios, running functional and regression cycles, and reporting defects with clean reproduction steps and evidence.</p>
+</section>
+
+<section id="ch4" data-dim="CH 04 — ownership">
+  <div class="ch"><span class="label">CHAPTER 4</span><span class="years">Jun 2026 – present</span></div>
+  <h2>Owning the platform</h2>
+  <p>Promoted to Associate QA Engineer. Now <b>every release of Zyra crosses my desk before it reaches a customer</b> — web, Android and iOS, staging and production.</p>
+  <dl class="skillrows">
+    <div class="srow"><dt>Customer journey</dt><dd>Onboarding, login/OTP and KYC, product discovery, quote and premium calculation, end-to-end policy purchase</dd></div>
+    <div class="srow"><dt>Documents &amp; OCR</dt><dd>Upload flows, OCR extraction, field-by-field matching against source documents</dd></div>
+    <div class="srow"><dt>API &amp; back end</dt><dd>Postman suites for status codes, payloads and schemas; SQL joins reconciling the UI against transaction tables</dd></div>
+    <div class="srow"><dt>AI product QA</dt><dd>Assistant and voice-call validation — accuracy, relevance, consistency; hallucination and response-gap logging</dd></div>
+    <div class="srow"><dt>Platform checks</dt><dd>Notifications, deep links, admin panels, app stability and UI consistency across devices and builds</dd></div>
+    <div class="srow"><dt>Defect management</dt><dd>JIRA and Zoho — severity/priority triage, RCA with developers, fix verification</dd></div>
   </dl>
 </section>
 
-<section id="experience" class="wrap">
-  <h2>Experience</h2>
-  <p class="sec-note">All at GroMo on Zyra, growing from AI response testing into owning full-platform QA.</p>
-
-  <div class="job">
-    <div class="when">Jan 2026 – present</div>
-    <div>
-      <h3>Associate Quality Assurance Engineer, GroMo</h3>
-      <p class="org">Zyra, AI-powered insurance platform (web and mobile); grew from QA intern to Associate QA Engineer</p>
-      <ul>
-        <li>Grew from AI response-testing intern to owning end-to-end functional QA for the full Zyra platform across web, Android and iOS — functional, regression, smoke and exploratory cycles on staging and production for every release.</li>
-        <li>Authored and maintain 1,600+ manual test cases across 9 feature suites, covering positive, negative and edge-case scenarios; full regression runs of 1,000+ checkpoints executed per release.</li>
-        <li>Test the complete customer journey — onboarding, login/OTP and KYC, product discovery, quote and premium calculation, end-to-end policy purchase — and document upload with OCR extraction and field-by-field matching.</li>
-        <li>Validate back-end data with SQL joins and queries; caught mis-entered values and duplicate entries in seeded master data — database bugs that were feeding wrong context to the AI chat and voice bots and making them hallucinate — so they were fixed at the data source.</li>
-        <li>Validate the in-app AI assistant and AI voice calls for accuracy, relevance and consistency; caught AI calls quoting customers the wrong premium and plan details — reported with call evidence and confirmed the fix.</li>
-        <li><b>Built two AI agents with Claude</b> (MCP + Sarvam) that automate daily voice-call QA — fetching call records, validating every summary and reporting mismatches and failed calls — converting a daily manual task into an automated report.</li>
-        <li>Verify notifications, deep links and admin panels, and test app stability and UI consistency across devices, OS versions and builds; partner with developers on root cause and fix verification.</li>
-        <li><b>Outcome:</b> every release delivered successfully to production with QA sign-off — 350+ bugs reported and tracked to closure before customers were affected, stable end-to-end purchase journeys, and daily AI voice-call QA fully automated.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="job">
-    <div class="when">Nov 2025 – Jan 2026</div>
-    <div>
-      <h3>AI &amp; Data Intern (Volunteer), Healers Harbor Initiative (IonCure)</h3>
-      <ul>
-        <li>Supported healthcare AI projects through data validation, dataset preparation and consistency checks across research workflows.</li>
-      </ul>
-    </div>
+<section id="ch5" data-dim="CH 05 — findings">
+  <div class="ch"><span class="label">CHAPTER 5</span><span class="years">selected defects</span></div>
+  <h2>Findings that mattered</h2>
+  <div class="cards">
+    <article class="card sev-crit">
+      <div class="head"><span class="bugmini" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="#C94A42" stroke-width="1.7" stroke-linecap="round"><g class="legs"><path d="M11 15 l-5 -3 M11 19 l-6 .5 M12 23 l-5 4 M23 15 l5 -3 M23 19 l6 .5 M22 23 l5 4"/></g><ellipse cx="17" cy="19" rx="6.5" ry="8.5" fill="#F9E3E1"/><path d="M17 11 v17"/><circle cx="17" cy="8.5" r="3.4" fill="#F9E3E1"/><g class="antenna"><path d="M15 6 q-2 -2.5 -4.5 -3 M19 6 q2 -2.5 4.5 -3"/></g><circle class="pinring" cx="17" cy="18" r="13" stroke-width="1.3"/><path class="pinring" d="M17 2 v5 M17 29 v5 M1 18 h5 M28 18 h5" stroke-width="1.3"/></svg></span><h3>AI calls were quoting customers the wrong premium</h3><span class="badge crit">critical</span><span class="badge live">fixed</span></div>
+      <p>Daily validation of call records against actual plan data caught AI voice calls sending wrong quotations and plan information — a trust and compliance problem, not a UI bug. Reported with call evidence and reproduction cases; fix confirmed.</p>
+      <div class="tags"><span class="tag">AI voice</span><span class="tag">call evidence</span><span class="tag">compliance risk</span></div>
+    </article>
+    <article class="card sev-high">
+      <div class="head"><span class="bugmini" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="#B5801D" stroke-width="1.7" stroke-linecap="round"><g class="legs"><path d="M11 15 l-5 -3 M11 19 l-6 .5 M12 23 l-5 4 M23 15 l5 -3 M23 19 l6 .5 M22 23 l5 4"/></g><ellipse cx="17" cy="19" rx="6.5" ry="8.5" fill="#F7EDD8"/><path d="M17 11 v17 M12 16 h10 M12 22 h10" stroke-width="1.3"/><circle cx="17" cy="8.5" r="3.4" fill="#F7EDD8"/><g class="antenna"><path d="M15 6 q-2 -2.5 -4.5 -3 M19 6 q2 -2.5 4.5 -3"/></g></svg></span><h3>Seeded master data carried wrong and duplicate entries</h3><span class="badge high">high</span><span class="badge live">data corrected</span></div>
+      <p>SQL queries and duplicate checks on seeded tables surfaced mis-entered values and repeated rows — the same bad data that was feeding wrong context to the AI chat and voice bots and making them hallucinate. Fixed at the source, before it reached customer quotes.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">data integrity</span><span class="tag">hallucination root cause</span></div>
+    </article>
   </div>
 </section>
 
-<section id="projects" class="wrap">
-  <h2>Projects</h2>
-  <p class="sec-note">Automation built around the QA work, not instead of it.</p>
-
-  <div class="proj">
-    <div class="body">
-      <h3>AI voice-call QA agents (Claude + Sarvam)</h3>
-      <p>Two Claude agents connected to Sarvam voice-agent data via MCP. A collector agent pulls daily AI call logs and summaries; a validator agent checks summary accuracy and completeness, flags failed or incomplete calls and produces a daily QA report. <b>Outcome:</b> freed me to handle multiple QA tasks in parallel, and results land as clear pass/fail numbers in a daily dashboard the CTO checks directly — no need to listen to call recordings.</p>
-    </div>
-    <div class="tagrow"><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">Sarvam</span></div>
+<section id="ch6" data-dim="CH 06 — agents">
+  <div class="ch"><span class="label">CHAPTER 6</span><span class="years">2026 – running daily</span></div>
+  <h2>The agents</h2>
+  <div class="robotwrap" aria-hidden="true">
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2B5DB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="robotbody">
+        <!-- antenna -->
+        <path d="M80 26 V12"/>
+        <circle class="robolight" cx="80" cy="9" r="4" fill="#1E8F56" stroke="none"/>
+        <!-- head with headset (it listens to calls) -->
+        <rect x="46" y="26" width="68" height="52" rx="10" fill="#FDFEFF"/>
+        <path d="M42 52 a38 38 0 0 1 76 0" stroke-width="2.4"/>
+        <rect x="36" y="44" width="10" height="18" rx="4" fill="#E3EBF8"/>
+        <rect x="114" y="44" width="10" height="18" rx="4" fill="#E3EBF8"/>
+        <path d="M46 62 q-10 4 -6 12" stroke-width="1.6"/>
+        <circle cx="42" cy="76" r="2.4" fill="#2B5DB8" stroke="none"/>
+        <!-- eyes + smile -->
+        <g class="roboteye" style="transform-origin:66px 48px"><circle cx="66" cy="48" r="4.5" fill="#2B5DB8" stroke="none"/></g>
+        <g class="roboteye" style="transform-origin:94px 48px"><circle cx="94" cy="48" r="4.5" fill="#2B5DB8" stroke="none"/></g>
+        <path d="M70 64 q10 7 20 0" stroke-width="1.8"/>
+        <!-- body with check screen -->
+        <rect x="52" y="86" width="56" height="48" rx="8" fill="#FDFEFF"/>
+        <rect x="60" y="94" width="40" height="24" rx="3" fill="#E3EBF8" stroke-width="1.4"/>
+        <path d="M64 102 l4 4 7 -8" stroke="#1E8F56" stroke-width="2"/>
+        <path d="M82 102 l4 4 7 -8" stroke="#1E8F56" stroke-width="2"/>
+        <path d="M66 126 h28" stroke-width="1.6"/>
+        <!-- arms: one thumbs-up, one holding report -->
+        <path d="M52 96 q-14 4 -16 18 l-2 10"/>
+        <path d="M108 96 q16 6 14 24"/>
+        <rect x="112" y="118" width="22" height="28" rx="2" fill="#FDFEFF" stroke-width="1.6"/>
+        <path d="M116 126 h14 M116 132 h14 M116 138 h9" stroke-width="1.2"/>
+        <!-- legs -->
+        <path d="M66 134 v16 M94 134 v16"/>
+        <path d="M58 152 h16 M86 152 h16" stroke-width="2.4"/>
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8694A8" stroke="none">
+        <text x="22" y="180">FIG. 3 — AGENT ON DUTY</text>
+      </g>
+    </svg>
   </div>
-
-  <div class="proj">
-    <div class="body">
-      <h3>Health insurance document verification QA</h3>
-      <p>Tested AI-based verification of uploaded insurance documents for accuracy, completeness and authenticity. Validated upload flows, OCR extraction and field matching across web and mobile.</p>
-    </div>
-    <div class="tagrow"><span class="tag">OCR</span><span class="tag">web + mobile</span></div>
+  <p>Listening to call recordings all morning isn't QA — it's data entry. So I taught two Claude agents to do it, built on MCP with Sarvam voice-agent APIs:</p>
+  <ol class="steps">
+    <li><b>Collector</b> pulls the day's AI call logs and summaries from Sarvam.</li>
+    <li><b>Validator</b> checks each summary for accuracy and completeness against the call record.</li>
+    <li>Failed and incomplete calls are flagged; mismatches get reported with evidence.</li>
+    <li>Results land as pass/fail numbers on a daily dashboard — <b>the CTO reads numbers, not recordings</b>.</li>
+  </ol>
+  <div class="flow" aria-label="How the two agents work, animated">
+    <svg viewBox="0 0 660 130" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.6">
+        <rect x="14" y="34" width="150" height="56" rx="3" fill="#FDFEFF"/>
+        <rect x="254" y="34" width="150" height="56" rx="3" fill="#FDFEFF"/>
+        <rect x="494" y="34" width="150" height="56" rx="3" fill="#FDFEFF"/>
+        <path class="dash" d="M164 62 H254"/>
+        <path class="dash" d="M404 62 H494"/>
+        <path d="M247 58 l8 4 -8 4 Z M487 58 l8 4 -8 4 Z" fill="#2B5DB8"/>
+      </g>
+      <g font-size="11" fill="#1B2430">
+        <text x="30" y="56">SARVAM CALLS</text>
+        <text x="30" y="74" fill="#55657A">logs + summaries</text>
+        <text x="270" y="56">AGENT 02</text>
+        <text x="270" y="74" fill="#55657A">validates each one</text>
+        <text x="510" y="56">DASHBOARD</text>
+        <text x="510" y="74" fill="#55657A">pass / fail for CTO</text>
+      </g>
+      <g font-size="9.5" fill="#8694A8">
+        <text x="14" y="22">AGENT 01 · COLLECTOR</text>
+        <text x="254" y="22">CLAUDE + MCP</text>
+        <text x="494" y="22">DAILY, AUTOMATIC</text>
+      </g>
+      <circle class="blinker" cx="610" cy="48" r="3.5" fill="#1E8F56" stroke="none"/>
+      <circle cx="622" cy="48" r="3.5" fill="#1E8F56" stroke="none"/>
+      <circle cx="634" cy="48" r="3.5" fill="#C94A42" stroke="none"/>
+      <circle class="flowdot" r="4" fill="#2B5DB8">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M164 62 H254"/>
+      </circle>
+      <circle class="flowdot" r="4" fill="#1E8F56">
+        <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M404 62 H494"/>
+      </circle>
+      <g font-size="9.5" fill="#8694A8"><text x="14" y="118">FIG. 2 — DAILY VOICE-CALL QA, UNMANNED</text></g>
+    </svg>
   </div>
-
-  <div class="proj">
-    <div class="body">
-      <h3>AI blog research automation workflow</h3>
-      <p>An n8n workflow that collects, filters and structures health-insurance content, automating dataset preparation for AI testing and research.</p>
-    </div>
-    <div class="tagrow"><span class="tag">n8n</span></div>
-  </div>
-
-  <div class="proj">
-    <div class="body">
-      <h3>Grilli website DevOps</h3>
-      <p>Automated AWS web-application deployment using Terraform and Puppet as infrastructure as code, with Nagios monitoring.</p>
-    </div>
-    <div class="tagrow"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Puppet</span></div>
+  <div class="cards" style="margin-top:16px">
+    <article class="card">
+      <div class="head"><h3>AI Voice-Call QA Agents</h3><span class="badge live">in production · runs daily</span></div>
+      <p>100% of daily AI calls auto-validated; freed me to run multiple QA tasks in parallel.</p>
+      <div class="tags"><span class="tag">Claude</span><span class="tag">MCP</span><span class="tag">Sarvam</span></div>
+    </article>
+    <article class="card">
+      <div class="head"><h3>AI Blog Research Automation</h3><span class="badge plain">n8n workflow</span></div>
+      <p>Collects, filters and structures health-insurance content automatically — cut manual research time for AI testing datasets.</p>
+      <div class="tags"><span class="tag">n8n</span><span class="tag">automation</span></div>
+    </article>
   </div>
 </section>
 
-<section id="education" class="wrap">
-  <h2>Education and certifications</h2>
-  <div class="edu">
-    <div class="when">Aug 2022 – Jun 2026</div>
-    <div>
-      <h3>B.Tech, Computer Science and Engineering</h3>
-      <p>Lovely Professional University, Punjab</p>
-    </div>
+<section id="appendix" data-dim="APPENDIX A — stats">
+  <div class="ch"><span class="label">APPENDIX A</span><span class="years">counted from my own test sheets</span></div>
+  <h2>The numbers</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">1,600+</div><div class="l">test cases authored, 9 feature suites</div></div>
+    <div class="stat"><div class="n">350+</div><div class="l">bugs reported and tracked to closure</div></div>
+    <div class="stat"><div class="n">1,000+</div><div class="l">checkpoints per full regression run</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">platforms every release: web, Android, iOS</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Claude QA agents running daily</div></div>
+    <div class="stat"><div class="n">0</div><div class="l">releases shipped without QA sign-off</div></div>
   </div>
-  <p class="certs"><b>Coursera</b> DevOps (CI/CD, IaC, Docker, Jenkins) and Fundamentals of Management. <b>Great Learning</b> SQL. <b>HackerRank</b> Java 4-star, SQL 3-star, C 2-star.</p>
 </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Have something that needs testing?</h2>
-    <div class="foot-links">
-      <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">pvtdeepika123@gmail.com</a>
-      <a class="btn" href="https://linkedin.com/in/deepika2731">linkedin.com/in/deepika2731</a>
-      <a class="btn" href="tel:+918295938247">+91-8295938247</a>
-      <a class="btn" href="Deepika_Kumari_QA_Engineer.pdf">Resume (PDF)</a>
-    </div>
-    <p class="small">Deepika Kumari, Quality Assurance Engineer. Gurugram, Haryana. <span class="mono">last run: all green</span></p>
+<div class="contact" id="contact">
+  <h2>Your product has bugs. Let me find them before your customers do.</h2>
+  <div class="links">
+    <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">pvtdeepika123@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/deepika2731">LinkedIn</a>
+    <a class="btn" href="tel:+918295938247">+91-8295938247</a>
+    <a class="btn" href="Deepika_Kumari_QA_Engineer.pdf">Resume (PDF)</a>
   </div>
-</footer>
+  <p class="status">status: open to Manual Tester · QA Engineer · SDET roles</p>
+</div>
 
+<footer>Tested end to end · © 2026 Deepika Kumari</footer>
+
+</div>
+<script>
+document.getElementById('cl').addEventListener('change', function(){
+  document.body.classList.toggle('cl', this.checked);
+});
+
+var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// typewriter headline
+(function(){
+  var el = document.getElementById('type'), caret = document.getElementById('caret');
+  if (!el) return;
+  if (reduced) { caret.style.display = 'none'; return; }
+  var full = el.textContent; el.textContent = '';
+  var i = 0;
+  function tick(){
+    if (i <= full.length) { el.textContent = full.slice(0, i); i++; setTimeout(tick, i < 10 ? 55 : 32); }
+    else { setTimeout(function(){ caret.style.display = 'none'; }, 1800); }
+  }
+  setTimeout(tick, 350);
+})();
+
+// rotating test targets
+(function(){
+  var el = document.getElementById('rot');
+  if (!el || reduced) return;
+  var words = ['web', 'Android', 'iOS', 'APIs (Postman)', 'SQL back end', 'AI voice calls', 'LLM outputs'];
+  var w = 0, i = words[0].length, del = false;
+  function tick(){
+    var word = words[w];
+    el.textContent = word.slice(0, i);
+    var wait = 70;
+    if (!del && i === word.length) { del = true; wait = 1400; }
+    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 250; }
+    i += del ? -1 : 1;
+    setTimeout(tick, wait);
+  }
+  setTimeout(tick, 2600);
+})();
+
+
+// crawling bugs you can catch
+var bugSVG = '<svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2B5DB8" stroke-width="1.6" stroke-linecap="round"><ellipse cx="13" cy="14" rx="5.5" ry="7" fill="#E3EBF8"/><path d="M13 7.5 v13"/><circle cx="13" cy="5.5" r="2.8" fill="#E3EBF8"/><path d="M11.5 3.5 q-1.5 -2 -3.5 -2.5 M14.5 3.5 q1.5 -2 3.5 -2.5"/><path d="M8 11 l-4 -2 M8 14.5 l-4.5 .5 M8.5 18 l-4 3 M18 11 l4 -2 M18 14.5 l4.5 .5 M17.5 18 l4 3"/></svg>';
+if (!reduced) {
+  var sheet = document.querySelector('.sheet');
+  ['b1','b2','b3'].forEach(function(cls){
+    var d = document.createElement('div');
+    d.className = 'crawler ' + cls;
+    d.innerHTML = bugSVG;
+    d.title = 'a bug! click to log it';
+    d.addEventListener('click', function(){
+      var r = d.getBoundingClientRect(), s = sheet.getBoundingClientRect();
+      var st = document.createElement('div');
+      st.className = 'stamp';
+      st.textContent = 'BUG LOGGED ✓';
+      st.style.left = Math.max(8, r.left - s.left - 20) + 'px';
+      st.style.top = Math.max(8, r.top - s.top - 6) + 'px';
+      sheet.appendChild(st);
+      d.remove();
+      requestAnimationFrame(function(){ st.style.opacity = '0'; });
+      setTimeout(function(){ st.remove(); }, 2000);
+    });
+    sheet.appendChild(d);
+  });
+}
+
+// scroll reveals + stat count-up
+var secs = document.querySelectorAll('section, .toc, .contact');
+if (!reduced && 'IntersectionObserver' in window) {
+  secs.forEach(function(el){ el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {rootMargin: '0px 0px -8% 0px'});
+  secs.forEach(function(el){ io.observe(el); });
+
+  var counted = false;
+  var stats = document.querySelector('.stats');
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !counted) {
+        counted = true; io2.unobserve(stats);
+        document.querySelectorAll('.stat .n').forEach(function(n){
+          var raw = n.textContent.trim();
+          var target = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+          var plus = raw.indexOf('+') > -1;
+          if (!target) return;
+          var t0 = null, dur = 1100;
+          function step(ts){
+            if (!t0) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            p = 1 - Math.pow(1 - p, 3);
+            var v = Math.round(target * p);
+            n.textContent = v.toLocaleString('en-IN') + (p === 1 && plus ? '+' : '');
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    });
+  }, {threshold: .4});
+  if (stats) io2.observe(stats);
+}
+</script>
 </body>
 </html>
