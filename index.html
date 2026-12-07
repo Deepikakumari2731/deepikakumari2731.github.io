@@ -44,6 +44,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .roles{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 18px}
 .rolechip{font-family:var(--mono);font-size:12px;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue);border-radius:2px;padding:3px 11px;letter-spacing:.3px}
 
+/* current-role highlight */
+section.currole{border:1.5px solid var(--blue);background:#F6F9FE;padding:28px 30px 20px;margin-top:30px}
+@media (max-width:620px){section.currole{padding:22px 16px 16px}}
+.livechip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--pass);border:1px solid var(--pass);border-radius:2px;padding:2px 10px;white-space:nowrap}
+.livechip .dot2{width:7px;height:7px;border-radius:50%;background:var(--pass)}
+.curlist{list-style:none;display:grid;gap:9px;margin-top:14px}
+.curlist li{padding-left:20px;position:relative;color:var(--mut);font-size:15px}
+.curlist li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--pass);border-radius:50%;opacity:.8}
+.curlist b{color:var(--ink)}
+
 /* construction lines mode */
 .cl section, .cl .hero, .cl .toc{outline:1px dashed var(--blue);outline-offset:6px;position:relative}
 .cl section::before, .cl .hero::before, .cl .toc::before{content:attr(data-dim);position:absolute;top:-16px;right:0;font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.4px}
@@ -204,6 +214,7 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
   .typedot1{animation:blink 1.2s steps(1) infinite}
   .typedot2{animation:blink 1.2s .25s steps(1) infinite}
   .typedot3{animation:blink 1.2s .5s steps(1) infinite}
+  .livechip .dot2{animation:pulse2 2s ease-in-out infinite}
 }
 @media (prefers-reduced-motion: reduce){.crawler{display:none}.flowdot{display:none}}
 .crawler svg{width:100%;height:100%}
@@ -315,7 +326,7 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
     <li><a href="#principles">How I test</a></li>
     <li><a href="#ch1">Learning the fundamentals</a></li>
     <li><a href="#ch2">First testing work</a></li>
-    <li><a href="#ch3">Becoming a tester</a></li>
+    <li><a href="#ch3">Current role: QA at GroMo</a></li>
     <li><a href="#ch4">What I do, end to end</a></li>
     <li><a href="#ch5">Findings that mattered</a></li>
     <li><a href="#ch6">The agents</a></li>
@@ -345,9 +356,9 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
   <p>Volunteer AI &amp; Data Intern at Healers Harbor Initiative (IonCure) — data validation, dataset preparation and consistency checks for healthcare AI research. Small role, big lesson: bad data quietly breaks everything downstream.</p>
 </section>
 
-<section id="ch3" data-dim="CH 03 — gromo">
-  <div class="ch"><span class="label">CHAPTER 3</span><span class="years">Jan – Jun 2026</span></div>
-  <h2>Becoming a tester</h2>
+<section id="ch3" class="currole" data-dim="CH 03 — CURRENT ROLE">
+  <div class="ch"><span class="label">CHAPTER 3 — CURRENT ROLE</span><span class="livechip"><span class="dot2"></span>Jan 2026 – present</span></div>
+  <h2>QA Engineer at GroMo — my day job</h2>
   <div class="sidewrap aichat" aria-hidden="true">
     <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2B5DB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M48 14 V6"/><circle class="robolight" cx="48" cy="4" r="3" fill="#1E8F56" stroke="none"/>
@@ -363,13 +374,20 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
       </g>
     </svg>
   </div>
-  <p>Started at GroMo testing AI chatbot responses against real-world scenarios for accuracy, relevance and consistency — and discovered I was good at finding what others miss. Grew into full QA fast: <b>authoring test cases</b> across positive, negative and edge scenarios, <b>running functional and regression cycles</b>, and <b>reporting defects</b> with reproduction steps so clean that developers fix them without a single follow-up question.</p>
+  <p>Joined as an intern testing AI chatbot responses against real-world scenarios — and was <b>promoted to Associate QA Engineer within the year</b>. Today the job looks like this:</p>
+  <ul class="curlist">
+    <li><b>Every release, tested end to end</b> — functional, regression, smoke and exploratory cycles across web, Android and iOS, on staging and production.</li>
+    <li><b>Every AI answer checked</b> — assistant and voice-call responses validated against real data; caught live calls quoting customers the wrong premium.</li>
+    <li><b>Every number reconciled</b> — SQL against the back end; traced AI hallucinations to mis-entered and duplicate seed data, fixed at the source.</li>
+    <li><b>Every repeat automated</b> — two Claude agents I built run daily voice-call QA; leadership reads a pass/fail dashboard, not recordings.</li>
+    <li><b>The score so far</b> — 1,600+ test cases authored, 350+ bugs closed, zero releases shipped without my sign-off.</li>
+  </ul>
 </section>
 
 <section id="ch4" data-dim="CH 04 — ownership">
-  <div class="ch"><span class="label">CHAPTER 4</span><span class="years">Jun 2026 – present</span></div>
+  <div class="ch"><span class="label">CHAPTER 4</span><span class="years">the toolkit</span></div>
   <h2>What I do, end to end</h2>
-  <p>Promoted to Associate QA Engineer. <b>Every release crosses my desk before it reaches a customer</b> — web, Android and iOS, staging and production, currently on an AI-powered insurance platform. These are my tools:</p>
+  <p><b>Every release crosses my desk before it reaches a customer.</b> These are the tools I bring to any product:</p>
   <dl class="skillrows">
     <div class="srow"><dt>Manual &amp; exploratory</dt><dd>End-to-end user journeys — onboarding, KYC, payments — plus the edge cases no script thinks of; UI, UAT and cross-browser passes</dd></div>
     <div class="srow"><dt>Functional &amp; regression</dt><dd>Full cycles every release: functional, regression, smoke, sanity and re-testing; document and OCR flow validation field by field</dd></div>
