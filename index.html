@@ -32,6 +32,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .toggle{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--mut);cursor:pointer;user-select:none}
 .toggle input{accent-color:var(--blue)}
 
+/* status ticker */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
+.tick-track{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--mut);padding:7px 0;letter-spacing:.4px}
+.tick-track b{color:var(--pass);font-weight:600}
+.tick-track em{color:var(--blue);font-style:normal;font-weight:600}
+@media (prefers-reduced-motion: no-preference){.tick-track{animation:marq 30s linear infinite}}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* role chips */
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 18px}
+.rolechip{font-family:var(--mono);font-size:12px;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue);border-radius:2px;padding:3px 11px;letter-spacing:.3px}
+
 /* construction lines mode */
 .cl section, .cl .hero, .cl .toc{outline:1px dashed var(--blue);outline-offset:6px;position:relative}
 .cl section::before, .cl .hero::before, .cl .toc::before{content:attr(data-dim);position:absolute;top:-16px;right:0;font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:.4px}
@@ -152,7 +164,8 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
   .hero .kicker{animation-delay:.05s}
   .hero h1{animation-delay:.15s}
   .hero .sub{animation-delay:.3s}
-  .hero .actions{animation-delay:.45s}
+  .hero .roles{animation-delay:.4s}
+  .hero .actions{animation-delay:.5s}
   .hero-art{opacity:0;animation:rise .7s .25s ease forwards}
   @keyframes rise{to{opacity:1;transform:none}}
   /* scroll reveals */
@@ -204,12 +217,14 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
   <span class="who">Deepika Kumari — Quality Assurance Engineer</span>
   <label class="toggle"><input type="checkbox" id="cl"> construction lines</label>
 </div>
+<div class="ticker" aria-hidden="true"><div class="tick-track"><span>&#9679;&nbsp;<b>ALL CHECKS PASSING</b> &nbsp;&middot;&nbsp; <em>MANUAL TESTER</em> &nbsp;&middot;&nbsp; <em>QA ENGINEER</em> &nbsp;&middot;&nbsp; <em>SDET</em> &nbsp;&middot;&nbsp; 1,600+ TEST CASES &nbsp;&middot;&nbsp; 350+ BUGS CLOSED &nbsp;&middot;&nbsp; 1,000+ CHECKPOINTS / RELEASE &nbsp;&middot;&nbsp; 2 AI AGENTS ON DUTY &nbsp;&middot;&nbsp; WEB · ANDROID · iOS &nbsp;&middot;&nbsp; </span><span>&#9679;&nbsp;<b>ALL CHECKS PASSING</b> &nbsp;&middot;&nbsp; <em>MANUAL TESTER</em> &nbsp;&middot;&nbsp; <em>QA ENGINEER</em> &nbsp;&middot;&nbsp; <em>SDET</em> &nbsp;&middot;&nbsp; 1,600+ TEST CASES &nbsp;&middot;&nbsp; 350+ BUGS CLOSED &nbsp;&middot;&nbsp; 1,000+ CHECKPOINTS / RELEASE &nbsp;&middot;&nbsp; 2 AI AGENTS ON DUTY &nbsp;&middot;&nbsp; WEB · ANDROID · iOS &nbsp;&middot;&nbsp; </span></div></div>
 
 <div class="hero" data-dim="HERO — 880 × auto">
   <div>
     <p class="kicker">TEST PLAN · DEEPIKA KUMARI · REV 2026.12</p>
     <h1><span id="type">I find the bugs before your customers do.</span><span id="caret" class="cursorblink" aria-hidden="true">_</span></h1>
     <p class="sub"><b>Zyra's releases don't ship until I sign off.</b> I test an AI-powered insurance platform end to end — manual, regression and API testing backed by <b>SQL data validation</b> and <b>AI/LLM output QA</b>. And when a check repeats daily, one of my <b>two Claude agents</b> does it for me.</p>
+    <div class="roles"><span class="rolechip">Manual Tester</span><span class="rolechip">QA Engineer</span><span class="rolechip">SDET</span></div>
     <p class="kicker" style="margin-bottom:22px">NOW TESTING: <span id="rot">web</span><span class="cursorblink">▌</span></p>
     <div class="actions">
       <a class="btn primary" href="mailto:pvtdeepika123@gmail.com">Email me</a>
