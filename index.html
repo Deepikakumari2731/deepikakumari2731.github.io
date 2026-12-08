@@ -517,6 +517,67 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
     <li><b>Every repeat automated</b> — two Claude agents I built run daily voice-call QA; leadership reads a pass/fail dashboard, not recordings.</li>
     <li><b>The score so far</b> — 1,600+ test cases authored, 350+ bugs closed, zero releases shipped without my sign-off.</li>
   </ul>
+  <div class="flow" aria-label="Current role coverage map: one QA covering releases, AI answers, data and automation">
+    <svg viewBox="0 0 660 252" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.4">
+        <path class="dash" d="M303 101 L174 64 M357 101 L486 64 M303 137 L174 174 M357 137 L486 174"/>
+      </g>
+      <circle cx="330" cy="119" r="34" fill="#FDFEFF" stroke="#2B5DB8" stroke-width="1.8"/>
+      <circle cx="330" cy="119" r="40" fill="none" stroke="#8694A8" stroke-width="1" stroke-dasharray="3 5"/>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="328" cy="108" r="8" fill="#FDFEFF"/>
+        <path d="M336 104 q7 2 6 10 q-1 5 -4 7"/>
+        <path d="M314 136 q14 -13 29 -1"/>
+        <circle cx="343" cy="124" r="5"/>
+        <path d="M347 128 l5 5"/>
+      </g>
+      <text x="330" y="166" font-size="9" fill="#55657A" text-anchor="middle">DEEPIKA — QA</text>
+      <g transform="rotate(-10 404 174)">
+        <rect x="364" y="164" width="80" height="20" fill="#EAF4EE" stroke="#1E8F56" stroke-width="1.5"/>
+        <text x="404" y="177" font-size="9" fill="#1E8F56" text-anchor="middle">QA SIGN-OFF</text>
+      </g>
+      <g fill="#FDFEFF" stroke="#2B5DB8" stroke-width="1.5" stroke-linecap="round">
+        <rect x="128" y="38" width="26" height="17"/>
+        <path d="M137 55 v4 M133 59 h10" fill="none"/>
+        <rect x="160" y="40" width="10" height="17" rx="2"/>
+      </g>
+      <g fill="#FDFEFF" stroke="#2B5DB8" stroke-width="1.5" stroke-linecap="round">
+        <rect x="496" y="40" width="26" height="18" rx="5"/>
+        <circle cx="504" cy="49" r="1.8" fill="#2B5DB8" stroke="none"/>
+        <circle cx="514" cy="49" r="1.8" fill="#2B5DB8" stroke="none"/>
+        <path d="M509 40 v-5" fill="none"/><circle cx="509" cy="33" r="2" fill="#1E8F56" stroke="none"/>
+      </g>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.5" stroke-linecap="round">
+        <ellipse cx="150" cy="166" rx="9" ry="3.2"/>
+        <path d="M141 166 v14 a9 3.2 0 0 0 18 0 v-14"/>
+      </g>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="504" cy="170" r="5"/>
+        <path d="M504 162 v3 M504 175 v3 M496 170 h3 M509 170 h3 M498.3 164.3 l2.1 2.1 M507.6 173.6 l2.1 2.1 M509.7 164.3 l-2.1 2.1 M500.4 173.6 l-2.1 2.1"/>
+        <circle cx="519" cy="179" r="4"/>
+        <path d="M519 172.5 v2.5 M519 183 v2.5 M512.5 179 h2.5 M523 179 h2.5"/>
+      </g>
+      <g font-size="9.5" fill="#1C2733" text-anchor="middle">
+        <text x="150" y="84">WEB · ANDROID · IOS</text>
+        <text x="510" y="84">AI CHAT &amp; VOICE</text>
+        <text x="150" y="210">SQL BACK END</text>
+        <text x="510" y="210">2 CLAUDE AGENTS</text>
+      </g>
+      <g font-size="7.5" fill="#8694A8" text-anchor="middle">
+        <text x="150" y="96">EVERY RELEASE, END TO END</text>
+        <text x="510" y="96">EVERY ANSWER VALIDATED</text>
+        <text x="150" y="222">EVERY NUMBER RECONCILED</text>
+        <text x="510" y="222">VOICE QA DAILY, UNMANNED</text>
+      </g>
+      <circle class="flowdot" r="3.5" fill="#2B5DB8">
+        <animateMotion dur="2.8s" repeatCount="indefinite" path="M303 101 L174 64"/>
+      </circle>
+      <circle class="flowdot" r="3.5" fill="#1E8F56">
+        <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M357 137 L486 174"/>
+      </circle>
+      <g font-size="9.5" fill="#8694A8"><text x="14" y="244">FIG. 9 — CURRENT DUTY: ONE QA, FULL PERIMETER</text></g>
+    </svg>
+  </div>
 </section>
 
 <section id="ch4" data-dim="CH 04 — ownership">
