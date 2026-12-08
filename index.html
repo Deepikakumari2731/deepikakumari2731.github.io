@@ -340,6 +340,48 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
 <section id="principles" data-dim="SEC 01 — principles">
   <div class="ch"><span class="label">PRINCIPLES</span></div>
   <h2>How I test</h2>
+  <div class="flow" aria-label="How a release is tested, end to end">
+    <svg viewBox="0 0 660 134" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+      <g font-size="9.5" fill="#8694A8"><text x="14" y="16">FIG. 7 — THE GAUNTLET EVERY RELEASE RUNS</text></g>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.6">
+        <path class="dash" d="M90 58 H152 M234 58 H294 M364 58 H445 M489 58 H568"/>
+        <rect x="26" y="42" width="60" height="32"/>
+        <path d="M158 42 H228 L203 66 H183 Z M189 66 V78 M197 66 V78"/>
+        <rect x="300" y="40" width="28" height="16"/>
+        <rect x="300" y="62" width="28" height="16"/>
+        <path d="M328 48 Q340 48 344 56 M328 70 Q340 70 344 62"/>
+        <circle cx="352" cy="59" r="11"/>
+        <path d="M467 42 a16 16 0 1 1 -14.5 9"/>
+        <path d="M452.5 51 l-4.5 -4 M452.5 51 l6 -1" stroke-linecap="round"/>
+        <rect x="572" y="42" width="64" height="32" stroke="#1E8F56"/>
+      </g>
+      <g stroke="#2B5DB8" stroke-width="1.5" fill="none" stroke-linecap="round">
+        <path d="M56 46 l12 7 v12 l-12 7 -12 -7 v-12 z M44 53 l12 7 12 -7 M56 60 v12"/>
+      </g>
+      <g stroke="#C94A42" stroke-width="1.2" fill="none" stroke-linecap="round">
+        <ellipse cx="193" cy="94" rx="4" ry="5.5" fill="#F9E3E1"/>
+        <circle cx="193" cy="87" r="2.2" fill="#F9E3E1"/>
+        <path d="M189 92 l-4 -2 M189 96 l-4 1 M197 92 l4 -2 M197 96 l4 1"/>
+      </g>
+      <text x="204" y="98" font-size="8.5" fill="#C94A42">350+ CAUGHT</text>
+      <g font-size="8.5" fill="#55657A" text-anchor="middle">
+        <text x="314" y="51">UI</text>
+        <text x="314" y="73">DB</text>
+      </g>
+      <text x="352" y="63" font-size="11" fill="#2B5DB8" text-anchor="middle">=</text>
+      <path d="M593 56 l6 6 11 -13" stroke="#1E8F56" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <g font-size="10" fill="#55657A" text-anchor="middle">
+        <text x="56" y="112">BUILD</text>
+        <text x="193" y="112">STAGING GAUNTLET</text>
+        <text x="330" y="112">CROSS-CHECK</text>
+        <text x="467" y="112">AGENTS RE-RUN DAILY</text>
+        <text x="604" y="112" fill="#1E8F56">PRODUCTION</text>
+      </g>
+      <g font-size="7.5" fill="#8694A8" text-anchor="middle">
+        <text x="193" y="124">FUNCTIONAL · REGRESSION · SMOKE · EXPLORATORY</text>
+      </g>
+    </svg>
+  </div>
   <div class="princ">
     <div><span class="n">01</span><h3>Break it in staging, not in production</h3><p>Every release takes a full beating in staging — functional, regression, smoke, exploratory — so the customer is never the first tester.</p></div>
     <div><span class="n">02</span><h3>Trust the data, not the screen</h3><p>Screens lie; databases don't. I reconcile what the UI shows against the tables behind it — that's how a hallucination bug got traced to bad seed data.</p></div>
