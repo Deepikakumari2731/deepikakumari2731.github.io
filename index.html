@@ -443,6 +443,52 @@ footer{color:var(--faint);font-family:var(--mono);font-size:12px;padding:26px 0 
   <div class="ch"><span class="label">CHAPTER 2</span><span class="years">Nov 2025 – Jan 2026</span></div>
   <h2>First testing work</h2>
   <p>Volunteer AI &amp; Data Intern at Healers Harbor Initiative (IonCure) — data validation, dataset preparation and consistency checks for healthcare AI research. Small role, big lesson: bad data quietly breaks everything downstream.</p>
+  <div class="flow" aria-label="Data validation: bad rows pulled before they reach the model">
+    <svg viewBox="0 0 660 158" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+      <g font-size="9.5" fill="#8694A8"><text x="14" y="16">FIG. 8 — LESSON 01: CATCH BAD DATA BEFORE IT TRAVELS</text></g>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.6">
+        <path class="dash" d="M92 58 H188 M242 58 H370 M420 58 H548"/>
+      </g>
+      <g fill="#FDFEFF" stroke="#2B5DB8" stroke-width="1.5">
+        <rect x="40" y="48" width="40" height="26" transform="rotate(-8 60 61)" stroke="#C94A42"/>
+        <rect x="36" y="44" width="40" height="26"/>
+        <rect x="42" y="50" width="40" height="26"/>
+      </g>
+      <path d="M50 58 h26 M50 64 h18 M50 70 h22" stroke="#2B5DB8" stroke-width="1" fill="none"/>
+      <rect x="193" y="34" width="44" height="48" fill="none" stroke="#8694A8" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="215" y="29" font-size="8.5" fill="#55657A" text-anchor="middle">VALIDATION</text>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="212" cy="53" r="12"/>
+        <path d="M220 62 l9 9"/>
+        <path d="M207 53 l4 4 7 -8" stroke-width="1.4"/>
+      </g>
+      <g fill="#FDFEFF" stroke="#2B5DB8" stroke-width="1.6">
+        <rect x="375" y="42" width="40" height="32"/>
+      </g>
+      <path d="M371 48 h4 M371 58 h4 M371 68 h4 M415 48 h4 M415 58 h4 M415 68 h4 M385 38 v4 M395 38 v4 M405 38 v4 M385 74 v4 M395 74 v4 M405 74 v4" stroke="#2B5DB8" stroke-width="1.3" fill="none"/>
+      <text x="395" y="62" font-size="11" fill="#2B5DB8" text-anchor="middle">AI</text>
+      <g fill="none" stroke="#2B5DB8" stroke-width="1.5" stroke-linecap="round">
+        <path d="M568 42 h14 M571 42 v9 l-10 18 q-2 4 2 4 h24 q4 0 2 -4 l-10 -18 v-9"/>
+        <circle cx="572" cy="66" r="1.2"/><circle cx="578" cy="62" r="1.2"/>
+      </g>
+      <path class="dash" d="M215 84 V112" stroke="#C94A42" stroke-width="1.3" fill="none"/>
+      <path d="M215 112 l-4 -5 M215 112 l4 -5" stroke="#C94A42" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M197 116 v18 h36 v-18" stroke="#2B5DB8" stroke-width="1.5" fill="none"/>
+      <rect x="206" y="121" width="18" height="10" transform="rotate(-12 215 126)" fill="#F9E3E1" stroke="#C94A42" stroke-width="1.2"/>
+      <text x="242" y="131" font-size="7.5" fill="#8694A8">INCONSISTENT ROWS — PULLED, FIXED AT SOURCE</text>
+      <g font-size="10" fill="#55657A" text-anchor="middle">
+        <text x="58" y="104">RAW RECORDS</text>
+        <text x="395" y="104">HEALTHCARE AI</text>
+        <text x="575" y="104">RESEARCH</text>
+      </g>
+      <circle class="flowdot" r="4" fill="#2B5DB8">
+        <animateMotion dur="4s" repeatCount="indefinite" path="M92 58 H548"/>
+      </circle>
+      <circle class="flowdot" r="4" fill="#C94A42">
+        <animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M92 58 H215 V120"/>
+      </circle>
+    </svg>
+  </div>
 </section>
 
 <section id="ch3" class="currole" data-dim="CH 03 — CURRENT ROLE">
